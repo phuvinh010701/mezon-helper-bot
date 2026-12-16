@@ -27,7 +27,7 @@ def main() -> None:
         return
 
     image_url = publish_image(post.image) if post.image else None
-    webhook.send(os.environ["WEBHOOK_URL"], post.text, post.image, image_url)
+    webhook.send(os.environ["WEBHOOK_URL"].strip(), post.text, post.image, image_url)
 
 
 if __name__ == "__main__":

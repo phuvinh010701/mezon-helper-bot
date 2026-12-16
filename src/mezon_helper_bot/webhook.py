@@ -28,4 +28,5 @@ def send(
     resp = requests.post(
         webhook_url, json={"type": "hook", "message": message}, timeout=30
     )
-    resp.raise_for_status()
+    if not resp.ok:  # Mezon puts the reason in the body, e.g. "Invalid token"
+        raise RuntimeError(f"webhook {resp.status_code}: {resp.text.strip()}")
